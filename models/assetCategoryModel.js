@@ -29,5 +29,13 @@ module.exports = (sequelize, DataTypes) => {
     tableName:'AssetCategory',
     freezeTableName: true
 })
+
+AssetCategory.associate = (models) => {
+    AssetCategory.hasMany(models.Asset, {
+        foreignKey: 'assetCategoryId',
+        as: 'assets'
+    }); 
+}
+
 return AssetCategory;
 }

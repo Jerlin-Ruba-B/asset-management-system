@@ -61,8 +61,8 @@ const updateEmployee = async(req,res) => {
         if(employeeWithSameCode){
             return res.status(400).json({message: 'Employee with this code already exists'});
         }
-        await Employee.update({employeeCode,name,branch,status},{where:{id}});
-        return res.status(200).json({message: 'Employee Details updated successfully'});    
+        const updatedEmployee =await Employee.update({employeeCode,name,branch,status},{where:{id}});
+        return res.status(200).json({message: 'Employee Details updated successfully',message:updatedEmployee});    
     }
     catch(error){
         return res.status(500).json({message: 'Internal server error'});

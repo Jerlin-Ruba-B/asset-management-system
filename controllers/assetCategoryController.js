@@ -4,7 +4,6 @@ const AssetCategory = db.AssetCategory;
 const createAssetCategory = async(req,res) => {
     try{
        const {categoryName} = req.body;
-       console.log("yse here")
          if(!categoryName){
           return res.status(400).json({message: 'All Input Fields are required'});
          }
