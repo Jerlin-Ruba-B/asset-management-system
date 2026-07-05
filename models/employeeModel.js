@@ -35,5 +35,13 @@ const Employee = sequelize.define("Employee",{
     tableName: 'Employee',
     freezeTableName: true
 });
+
+Employee.associate = (models) => {
+    Employee.hasMany(models.AssetIssued,{
+        foreignKey:"employeeId",
+        as:"assetIssued"
+    })
+}
+
 return Employee;
 }

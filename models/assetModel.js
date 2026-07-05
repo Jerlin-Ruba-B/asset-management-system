@@ -42,7 +42,7 @@ const Asset = sequelize.define("Asset",{
         allowNull:false
     },
      status:{
-        type:DataTypes.STRING,
+        type:DataTypes.ENUM('In Stock', 'Issued', 'Under Maintenance', 'Scrapped'),
         defaultValue:'In Stock'
     },
     createdAt: {
@@ -64,6 +64,13 @@ Asset.associate = (models) => {
         foreignKey: 'assetCategoryId',
         as: 'assetCategory'
     });
+}
+
+Asset.associate = (models) =>{
+    Asset.hasMany(models.AssetIssued,{
+        foreignKey:"assetId",
+        as:"assetIssued"
+    })
 }
 
 

@@ -51,7 +51,7 @@ module.exports = {
         allowNull:false
     },
      status:{
-        type:Sequelize.STRING,
+        type:Sequelize.ENUM('In Stock', 'Issued', 'Under Maintenance', 'Scrapped'),
         defaultValue:'In Stock',
         allowNull:false
     },

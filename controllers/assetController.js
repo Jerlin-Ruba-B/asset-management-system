@@ -79,6 +79,12 @@ const updateAsset = async(req,res) => {
         if(!asset){
             return res.status(404).json({message: 'Asset not found'});
         }
+        if(asset.status == 'Under Maintenance' && status == 'In Stock'){
+            status = 'In Stock';
+        }else{
+            status = asset.status;
+        }
+        
         await asset.update({assetCategoryId,make,model,purchaseDate,purchaseValue,branch,status});
         return res.status(200).json({message: 'Asset updated successfully', data: asset});
     }
