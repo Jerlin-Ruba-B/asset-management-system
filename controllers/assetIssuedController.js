@@ -27,12 +27,15 @@ const createAssetIssued = async(req,res)=>{
         }
 
         const alreadyIssued = await AssetIssued.findOne({where:{assetId,status:'Issued'}});
+        console.log(alreadyIssued,"already")
+
         if(alreadyIssued && alreadyIssued.employeeId == employeeId){
             return res.status(400).json({message: 'This asset is already issued to this employee'});
-        }else{
+        }else if(alreadyIssued && alreadyIssued.employeeId != employeeId){
             return res.status(400).json({message:"This asset is already issued to another employee"})
         }
         const assetIssued = await AssetIssued.create({employeeId,assetId,issuedDate:new Date()});
+        await Asset.update({status:'Issued'},{where:{id:assetId}})
         return res.status(201).json({message: 'Asset Issued successfully',assetIssued});    
     }
     catch(error){
@@ -56,6 +59,7 @@ const listAssetIssued = async(req,res)=>{
 const returnAssetIssued = async(req,res)=>{
     try{
         const {id,status,returnReason} = req.body;
+        console.log(req.body,"body..")
         if(!status && !id && !returnReason){
             return res.status(400).json({message: 'All Input Fields are required'});
         }
@@ -64,7 +68,7 @@ const returnAssetIssued = async(req,res)=>{
             return res.status(400).json({message: 'Asset Issued with this id does not exist'});
         }
         if(assetIssued.status !== 'Issued'){
-            return res.status(400).json({message: 'This asset is already returned'});
+            return res.status(400).json({message: "This asset can't be returned"});
         }
         if(returnReason == 'Upgrade' || returnReason == 'Resignation'){
             await Asset.update({status:'In Stock'},{where:{id:assetIssued.assetId}});
@@ -81,7 +85,13 @@ const returnAssetIssued = async(req,res)=>{
     const scrapAsset = async(req,res)=>{
         try{
             const {id,status} = req.body;
+            if(!id || !status){
+                return res.status(400).json({message: 'All Input Fields are required'});
+            }
             const assetExist = await Asset.findByPk(id);
+            if(assetExist.status == 'Scrapped'){
+                return res.status(400).json({message: "This asset already scrapped"});
+            }
             if(!assetExist){
                 return res.status(400).json({message: 'Asset with this id does not exist'});
             }

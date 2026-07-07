@@ -39,7 +39,7 @@ module.exports = {
             allowNull: true
         },
         returnReason:{
-            type: Sequelize.ENUM('Upgrade', 'Repair','resignation'),
+            type: Sequelize.ENUM('Upgrade', 'Repair','Resignation'),
             allowNull: true
         },
         status:{

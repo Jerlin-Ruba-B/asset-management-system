@@ -1,0 +1,56 @@
+extends ../layout
+
+block content
+
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2 title 
+
+    a.btn.btn-secondary(href="/employees") Back
+
+  .card.shadow-sm
+    .card-header
+      h5.mb-0 Employee Details
+
+    .card-body
+
+      form(method="POST", action="#")
+
+        .row.mb-3
+
+          .col-md-6
+            label.form-label Employee Code
+            input.form-control(
+              type="text"
+              name="employeeCode"
+              placeholder="Enter Employee Code"
+              value = employee ? employee.employeeCode : ""
+            )
+
+          .col-md-6
+            label.form-label Employee Name
+            input.form-control(
+              type="text"
+              name="employeeName"
+              placeholder="Enter Employee Name"
+              value = employee ? employee.employeeName : ""
+            )
+
+        .row.mb-3
+
+          .col-md-6
+            label.form-label Branch
+            input.form-control(
+              type="text"
+              name="branch"
+              placeholder="Enter Branch"
+            )
+
+          .col-md-6
+            label.form-label Status
+            select.form-select(name="status")
+              option(value="Active") Active
+              option(value="Inactive") Inactive
+
+        .mt-4
+          button.btn.btn-primary(type="submit") = employee ? "Update" : "Save"
+          a.btn.btn-danger.ms-2(href="/employees") Cancel

@@ -1,0 +1,67 @@
+extends layout
+
+block content
+
+  h2.mb-4 Dashboard
+
+  .row.g-4
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          h5.card-title Total Employees
+          h2.text-primary= totalEmployees
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          h5.card-title Total Assets
+          h2.text-success= totalAssets
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          h5.card-title Available Assets
+          h2.text-warning= totalAssetInstock
+
+  .row.g-4.mt-1 
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          h5.card-title Issued Asset
+          h2.text-primary= totalAssetIssued
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          h5.card-title Under Maintenance
+          h2.text-success= totalAssetUnderMaintenance
+
+    .col-md-4
+      .card.shadow-sm
+        .card-body
+          h5.card-title Scrapped Assets
+          h2.text-warning= totalAssetScrapped
+
+  //- hr
+
+  //- h4.mb-3 Quick Actions
+
+  //- .row.g-3
+
+  //-   .col-md-3
+  //-     a.btn.btn-primary.w-100(href="/employees")
+  //-       | Employees
+
+  //-   .col-md-3
+  //-     a.btn.btn-success.w-100(href="/assets")
+  //-       | Assets
+
+  //-   .col-md-3
+  //-     a.btn.btn-warning.w-100(href="/assetissues")
+  //-       | Issue Asset
+
+  //-   .col-md-3
+  //-     a.btn.btn-danger.w-100(href="/reports")
+  //-       | Reports

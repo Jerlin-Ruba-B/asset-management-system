@@ -1,0 +1,54 @@
+extends ../layout
+
+block content
+
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2= title
+
+    a.btn.btn-secondary(href="/assetissues") Back
+
+  .card.shadow-sm
+    .card-header
+      h5.mb-0 Issue Asset
+
+    .card-body
+
+      form(method="POST", action="#")
+
+        .row.mb-3
+
+          .col-md-6
+            label.form-label Employee
+            select.form-select(name="employee")
+              option Select Employee
+              option John
+              option David
+              option Mary
+
+          .col-md-6
+            label.form-label Asset
+            select.form-select(name="asset")
+              option Select Asset
+              option Dell Latitude 5420
+              option HP ProBook
+              option Lenovo ThinkPad
+
+        .row.mb-3
+
+          .col-md-6
+            label.form-label Issue Date
+            input.form-control(type="date" name="issueDate")
+
+          .col-md-6
+            label.form-label Expected Return Date
+            input.form-control(type="date" name="expectedReturnDate")
+
+        .row.mb-3
+
+          .col-md-12
+            label.form-label Remarks
+            textarea.form-control(name="remarks" rows="3")
+
+        .mt-4
+          button.btn.btn-primary(type="submit") Issue Asset
+          a.btn.btn-danger.ms-2(href="/assetissues") Cancel

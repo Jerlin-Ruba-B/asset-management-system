@@ -1,0 +1,33 @@
+extends ../layout
+
+block content
+
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2 Asset Issue Management
+
+    a.btn.btn-primary(href="/assetissues/add")
+      | + Issue Asset
+
+  .card.shadow-sm
+    .card-body
+
+      table.table.table-bordered.table-hover
+        thead.table-dark
+          tr
+            th Employee
+            th Asset
+            th Issue Date
+            th Return Date
+            th Status
+            th Actions
+
+        tbody
+          tr
+            td John
+            td Dell Latitude 5420
+            td 07-07-2026
+            td -
+            td Issued
+            td
+              a.btn.btn-warning.btn-sm.me-2(href="/assetissues/edit/1") Edit
+              a.btn.btn-danger.btn-sm(href="#") Return

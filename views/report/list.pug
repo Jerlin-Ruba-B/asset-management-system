@@ -1,0 +1,76 @@
+extends ../layout
+
+block content
+
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2 Reports
+
+  .card.shadow-sm.mb-4
+    .card-body
+
+      form
+
+        .row.g-3
+
+          .col-md-3
+            label.form-label From Date
+            input.form-control(type="date")
+
+          .col-md-3
+            label.form-label To Date
+            input.form-control(type="date")
+
+          .col-md-3
+            label.form-label Status
+            select.form-select
+              option All
+              option Issued
+              option Returned
+              option Under Maintenance
+              option Scrapped
+
+          .col-md-3
+            label.form-label Branch
+            select.form-select
+              option All
+              option Chennai
+              option Madurai
+              option Coimbatore
+
+        .mt-3
+          button.btn.btn-primary(type="submit") Search
+          button.btn.btn-secondary.ms-2(type="reset") Reset
+
+  .card.shadow-sm
+    .card-body
+
+      table.table.table-bordered.table-hover
+        thead.table-dark
+          tr
+            th Employee
+            th Asset
+            th Branch
+            th Issue Date
+            th Return Date
+            th Status
+
+        tbody
+          tr
+            td John
+            td Dell Latitude
+            td Chennai
+            td 01-07-2026
+            td -
+            td Issued
+
+          tr
+            td Mary
+            td HP ProBook
+            td Madurai
+            td 03-07-2026
+            td 08-07-2026
+            td Returned
+
+      .mt-3
+        button.btn.btn-success Export Excel
+        button.btn.btn-danger.ms-2 Export PDF

@@ -1,0 +1,50 @@
+extends ../layout
+
+block content
+
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2 Asset Management
+
+    a.btn.btn-primary(href="/assets/add")
+      | + Add Asset
+
+  .row.mb-3
+    .col-md-4
+      input.form-control(
+        type="text"
+        placeholder="Search Asset..."
+      )
+
+  .card.shadow-sm
+    .card-body
+
+      table.table.table-bordered.table-hover
+        thead.table-dark
+          tr
+            th Asset Code
+            th Asset Name
+            th Category
+            th Brand
+            th Status
+            th Actions
+
+        tbody
+          tr
+            td AST001
+            td Dell Latitude 5420
+            td Laptop
+            td Dell
+            td In Stock
+            td
+              a.btn.btn-warning.btn-sm.me-2(href="/assets/edit/1") Edit
+              a.btn.btn-danger.btn-sm(href="#") Delete
+
+          tr
+            td AST002
+            td HP ProBook 450
+            td Laptop
+            td HP
+            td Issued
+            td
+              a.btn.btn-warning.btn-sm.me-2(href="/assets/edit/2") Edit
+              a.btn.btn-danger.btn-sm(href="#") Delete

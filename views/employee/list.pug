@@ -1,0 +1,56 @@
+extends ../layout
+
+block content
+
+  .d-flex.justify-content-between.align-items-center.mb-4
+    h2 Employee Management
+
+    a.btn.btn-primary(href="/employees/add")
+      | + Add Employee
+
+  .row.mb-3
+    .col-md-4
+      input.form-control(
+        type="text"
+        placeholder="Search Employee..."
+      )
+
+  .card
+    .card-body
+
+      table.table.table-bordered.table-hover
+        thead.table-dark
+          tr
+            th Employee Code
+            th Name
+            th Branch
+            th Status
+            th Actions
+
+        tbody
+          tr
+            td EMP001
+            td John
+            td IT
+            td Active
+            td
+              a.btn.btn-sm.btn-warning.me-2(href="/employees/edit/1") Edit
+              a.btn.btn-sm.btn-danger(href="#") Delete
+
+          tr
+            td EMP002
+            td David
+            td HR
+            td Active
+            td
+              a.btn.btn-sm.btn-warning.me-2(href="#") Edit
+              a.btn.btn-sm.btn-danger(href="#") Delete
+
+          tr
+            td EMP003
+            td Mary
+            td Finance
+            td Inactive
+            td
+              a.btn.btn-sm.btn-warning.me-2(href="#") Edit
+              a.btn.btn-sm.btn-danger(href="#") Delete

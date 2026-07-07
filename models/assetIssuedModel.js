@@ -25,7 +25,7 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: true
         },
         returnReason:{
-            type: DataTypes.ENUM('Upgrade', 'Repair','resignation'),
+            type: DataTypes.ENUM('Upgrade', 'Repair','Resignation'),
             allowNull: true
         },
         status:{

@@ -64,9 +64,7 @@ Asset.associate = (models) => {
         foreignKey: 'assetCategoryId',
         as: 'assetCategory'
     });
-}
 
-Asset.associate = (models) =>{
     Asset.hasMany(models.AssetIssued,{
         foreignKey:"assetId",
         as:"assetIssued"
